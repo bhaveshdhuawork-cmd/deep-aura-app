@@ -1,0 +1,151 @@
+.portfolio-section {
+    background-color: var(--bg-light);
+    overflow: hidden;
+    /* Prevent horizontal scrollbar on body */
+}
+
+.flex {
+    display: flex;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.mt-4 {
+    margin-top: 16px;
+}
+
+/* Carousel Wrapper ensures full width bleeding but keeps content aligned initially */
+.portfolio-carousel-wrapper {
+    width: 100%;
+    padding-left: max(24px, calc((100% - 1200px) / 2));
+}
+
+.portfolio-carousel {
+    display: flex;
+    gap: 32px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 40px;
+    /* Space for scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+    /* Darker scrollbar for light mode */
+}
+
+.portfolio-carousel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.portfolio-carousel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.portfolio-carousel::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    /* Dark thumb */
+    border-radius: var(--radius-pill);
+}
+
+.portfolio-card {
+    min-width: 400px;
+    width: 400px;
+    scroll-snap-align: start;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    /* Override glass padding to allow image to bleed */
+    transition: all 0.4s var(--ease-out);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    /* Base shadow for light mode cards */
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    /* Darker hover shadow */
+    border-color: rgba(0, 112, 243, 0.2);
+}
+
+.portfolio-img-wrapper {
+    height: 240px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.portfolio-card:hover .portfolio-img {
+    transform: scale(1.05);
+}
+
+.portfolio-content {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.portfolio-metric {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
+
+.portfolio-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.portfolio-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: auto;
+}
+
+.portfolio-link:hover {
+    color: var(--accent-blue);
+}
+
+.carousel-spacer {
+    min-width: 10vw;
+    /* Allows user to scroll past the last card slightly yielding a premium feel */
+}
+
+@media (max-width: 768px) {
+    .portfolio-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .portfolio-card {
+        min-width: 300px;
+        width: 300px;
+    }
+}

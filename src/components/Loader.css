@@ -1,0 +1,102 @@
+.ai-loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-light);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s var(--ease-out), visibility 0.5s var(--ease-out);
+}
+
+.ai-loader-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.ai-loader-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Minimal AI Pulse adapted for Light Mode */
+.pulse-ring {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-blue);
+    animation: loaderPulse 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    opacity: 0;
+}
+
+.pulse-core {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--text-main);
+    /* Now dark */
+    box-shadow: 0 0 15px rgba(0, 112, 243, 0.4);
+    z-index: 2;
+}
+
+@keyframes loaderPulse {
+    0% {
+        transform: scale(0.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Logo Trace Animation - Dark Text on Light mode */
+.logo-trace {
+    margin-top: 40px;
+    opacity: 0;
+    animation: traceReveal 1s var(--ease-out) 0.5s forwards;
+    overflow: hidden;
+}
+
+.trace-text {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--text-main);
+    display: block;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+    animation: textSweep 1.2s var(--ease-out) 0.6s forwards;
+    background: linear-gradient(90deg, var(--text-main) 0%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.trace-text .accent {
+    -webkit-text-fill-color: var(--accent-purple);
+}
+
+@keyframes traceReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textSweep {
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    }
+}
